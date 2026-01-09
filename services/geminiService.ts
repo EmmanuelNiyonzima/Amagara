@@ -2,14 +2,20 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { TriageResponse, UrgencyLevel } from "../types";
 
-// Declare process for TypeScript to satisfy 'tsc' during build
-declare const process: {
-  env: {
-    API_KEY?: string;
-  };
-};
+// Global declaration to satisfy TypeScript compiler (tsc)
+declare global {
+  interface Window {
+    process: {
+      env: {
+        API_KEY?: string;
+      };
+    };
+  }
+}
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
+// Ensure process is treated as a global for the SDK
+const apiKey = typeof process !== 'undefined' ? process.env.API_KEY : '';
+const ai = new GoogleGenAI({ apiKey: apiKey || '' });
 
 const SYSTEM_INSTRUCTION = `
 You are a medical triage assistant designed for low-resource settings. You are NOT a doctor. Your role is to provide preliminary guidance only.
