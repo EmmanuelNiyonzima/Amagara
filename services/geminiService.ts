@@ -1,16 +1,20 @@
-
 import { GoogleGenAI, Type } from "@google/genai";
-import { TriageResponse, UrgencyLevel } from "../types";
+import { TriageResponse } from "../types";
 
-// Standard way to handle process.env in Vite/TypeScript for browser apps
-// without needing full Node.js types.
+// Explicitly declare process for Vite's 'define' replacement
 declare const process: {
   env: {
     API_KEY: string;
   };
 };
 
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+const getAIClient = () => {
+  const apiKey = process.env.API_KEY;
+  if (!apiKey || apiKey === "undefined") {
+    throw new Error("API_KEY is missing. Please set it in Vercel Environment Variables.");
+  }
+  return new GoogleGenAI({ apiKey });
+};
 
 const SYSTEM_INSTRUCTION = `
 You are a medical triage assistant designed for low-resource settings. You are NOT a doctor. Your role is to provide preliminary guidance only.
@@ -41,6 +45,7 @@ YOU MUST RESPOND IN JSON FORMAT with these exact keys:
 
 export const processTriage = async (symptoms: string): Promise<TriageResponse> => {
   try {
+    const ai = getAIClient();
     const response = await ai.models.generateContent({
       model: 'gemini-3-flash-preview',
       contents: symptoms,
