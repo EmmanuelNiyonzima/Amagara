@@ -2,6 +2,13 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { TriageResponse, UrgencyLevel } from "../types";
 
+// Declare process for TypeScript to satisfy 'tsc' during build
+declare const process: {
+  env: {
+    API_KEY?: string;
+  };
+};
+
 const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
 
 const SYSTEM_INSTRUCTION = `
