@@ -1,0 +1,5 @@
+{
+  "name": "Amagara Triage",
+  "description": "A medical triage assistant for Kinyarwanda speakers in low-resource settings, providing preliminary guidance based on symptoms.",
+  "requestFramePermissions": []
+}
